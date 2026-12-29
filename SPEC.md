@@ -199,6 +199,7 @@ The key's purpose is to ensure every request the server makes to the Blockscout 
 
 - The single credential is the `BLOCKSCOUT_PRO_API_KEY` environment variable (`config.pro_api_key`, empty by default). When set, it is sent as an `Authorization: Bearer <key>` header on every PRO API request.
 - The header is built and attached per request inside the request helpers, never configured on a shared HTTP client, so the key is never sent to other upstreams (BENS, Chainscout). A bare `Bearer` token is never emitted: the `Authorization` header is added only when the key is non-empty.
+- Because the key authorizes any route on the gateway host, the request helpers reject paths that could leave the intended URL prefix (dot segments in any encoding, embedded query strings or fragments). The check lives in the shared helpers rather than in `direct_api_call` because every tool that places an argument in a path is exposed to the same escape.
 
 **Client-supplied credential (both HTTP transports)**
 

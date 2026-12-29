@@ -16,6 +16,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 @log_tool_invocation
@@ -47,7 +48,7 @@ async def get_block_info(
     if not include_transactions:
         response_data = await make_blockscout_request(
             chain_id=chain_id,
-            api_path=f"/api/v2/blocks/{number_or_hash}",
+            api_path=f"/api/v2/blocks/{quote_path_segment(number_or_hash)}",
             timeout=config.bs_light_timeout,
         )
         await report_and_log_progress(
@@ -64,8 +65,8 @@ async def get_block_info(
             ),
         )
 
-    block_api_path = f"/api/v2/blocks/{number_or_hash}"
-    txs_api_path = f"/api/v2/blocks/{number_or_hash}/transactions"
+    block_api_path = f"/api/v2/blocks/{quote_path_segment(number_or_hash)}"
+    txs_api_path = f"/api/v2/blocks/{quote_path_segment(number_or_hash)}/transactions"
 
     results = await asyncio.gather(
         make_blockscout_request(chain_id=chain_id, api_path=block_api_path, timeout=config.bs_light_timeout),

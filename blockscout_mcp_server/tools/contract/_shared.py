@@ -8,6 +8,7 @@ from blockscout_mcp_server.tools.common import (
     _truncate_constructor_args,
     make_blockscout_request,
 )
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 def _determine_file_path(raw_data: dict[str, Any]) -> str:
@@ -40,7 +41,7 @@ async def _fetch_and_process_contract(chain_id: str, address: str) -> CachedCont
     if cached := await contract_cache.get(cache_key):
         return cached
 
-    api_path = f"/api/v2/smart-contracts/{normalized_address}"
+    api_path = f"/api/v2/smart-contracts/{quote_path_segment(normalized_address)}"
     # 20s light timeout validated empirically: payloads range from ~10 KB
     # (simple proxies) to ~350 KB (large multi-file projects like Uniswap V3
     # Universal Router); worst-case server response is ~10-15s on loaded

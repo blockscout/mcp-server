@@ -16,6 +16,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 from blockscout_mcp_server.tools.transaction._shared import (
     _process_and_truncate_tx_info_data,
     _transform_transaction_info,
@@ -42,7 +43,7 @@ async def get_transaction_info(
     By default, the raw transaction input is omitted if a decoded version is available to save context; request it with `include_raw_input=True` only when you truly need the raw hex data.
     Essential for transaction analysis, debugging smart contract interactions, tracking DeFi operations.
     """  # noqa: E501
-    api_path = f"/api/v2/transactions/{transaction_hash}"
+    api_path = f"/api/v2/transactions/{quote_path_segment(transaction_hash)}"
 
     # Two genuine awaited operations: the concurrent fetch (gather) and the
     # processing that follows it. Reported as start -> watershed -> completion.

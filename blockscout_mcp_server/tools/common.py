@@ -27,6 +27,7 @@ from blockscout_mcp_server.pro_api_key_context import (
     resolve_pro_api_key,
 )
 from blockscout_mcp_server.session_gate import get_effective_max_calls, get_remaining_budget
+from blockscout_mcp_server.tools.path_safety import build_api_url
 
 logger = logging.getLogger(__name__)
 
@@ -322,7 +323,7 @@ async def _make_blockscout_http_request(
     async with _create_httpx_client(timeout=effective_timeout) as client:
         local_params = dict(params) if params is not None else {}
 
-        url = f"{base_url.rstrip('/')}/{api_path.lstrip('/')}"
+        url = build_api_url(base_url, api_path)
 
         last_error: Exception | None = None
         for attempt in range(config.bs_request_max_retries):
@@ -400,7 +401,7 @@ async def make_bens_request(api_path: str, params: dict | None = None) -> dict:
         httpx.TimeoutException: If the request times out
     """
     async with _create_httpx_client(timeout=config.bens_timeout) as client:
-        url = f"{config.bens_url}{api_path}"
+        url = build_api_url(config.bens_url, api_path)
         response = await client.get(url, params=params)
         response.raise_for_status()
         return response.json()

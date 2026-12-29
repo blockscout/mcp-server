@@ -15,6 +15,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 @log_tool_invocation
@@ -31,7 +32,7 @@ async def get_contract_abi(
     Get smart contract ABI (Application Binary Interface).
     An ABI defines all functions, events, their parameters, and return types. The ABI is required to format function calls or interpret contract data.
     """  # noqa: E501
-    api_path = f"/api/v2/smart-contracts/{address}"
+    api_path = f"/api/v2/smart-contracts/{quote_path_segment(address)}"
 
     # Report start of operation
     await report_and_log_progress(

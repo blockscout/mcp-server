@@ -14,6 +14,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 @log_tool_invocation
@@ -30,7 +31,7 @@ async def get_address_by_ens_name(
     to its corresponding Ethereum address.
     """
     # TODO: add support for other chains
-    api_path = f"/api/v1/1/domains/{name}"
+    api_path = f"/api/v1/1/domains/{quote_path_segment(name)}"
 
     # Report start of operation
     await report_and_log_progress(

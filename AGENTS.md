@@ -35,6 +35,7 @@ mcp-server/
 │       ├── __init__.py         # Initializes the tools sub-package
 │       ├── common.py           # Shared utilities and common functionality for all tools
 │       ├── decorators.py       # Logging decorators like @log_tool_invocation
+│       ├── path_safety.py      # Guards keeping caller-influenced API paths inside their URL prefix
 │       ├── address/            # Address-related tools grouped by functionality
 │       │   ├── __init__.py
 │       │   ├── get_address_info.py
@@ -213,6 +214,8 @@ mcp-server/
 │       ├── test_common.py            # Unit tests for shared tool utilities
 │       ├── test_common_truncate.py   # Unit tests for truncation helpers
 │       ├── test_common_post_request.py   # Unit tests for POST request helper
+│       ├── test_path_safety.py       # Unit tests for the API path guards
+│       ├── test_path_traversal.py    # Regression tests: tools must not send requests outside their API prefix
 │       ├── test_decorators.py        # Unit tests for logging decorators
 │       ├── test_session_gate_decorator.py  # Unit tests for the @session_gate tool decorators
 │       ├── test_session_gate_surface_ceilings.py  # Unit tests for per-surface ceilings and the zero-ceiling policy
