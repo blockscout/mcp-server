@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LicenseRef-Blockscout
-from unittest.mock import AsyncMock, MagicMock, call, patch
+from unittest import mock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
@@ -65,12 +66,12 @@ async def test_get_transaction_info_success(mock_ctx):
         # ASSERT
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -112,12 +113,12 @@ async def test_get_transaction_info_with_user_ops(mock_ctx):
 
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -188,12 +189,12 @@ async def test_get_transaction_info_no_user_ops(mock_ctx):
 
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -229,12 +230,12 @@ async def test_get_transaction_info_ops_api_failure(mock_ctx):
 
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -286,12 +287,12 @@ async def test_get_transaction_info_pagination_note(mock_ctx):
 
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -460,12 +461,12 @@ async def test_get_transaction_info_not_found(mock_ctx):
 
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},
@@ -529,12 +530,12 @@ async def test_get_transaction_info_minimal_response(mock_ctx):
         # ASSERT
         mock_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/transactions/{tx_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path="/api/v2/proxy/account-abstraction/operations",
                     params={"transaction_hash": tx_hash},

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LicenseRef-Blockscout
-from unittest.mock import AsyncMock, MagicMock, call, patch
+from unittest import mock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
@@ -40,12 +41,12 @@ async def test_get_address_info_success_with_metadata(mock_ctx):
 
         mock_bs_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}/transactions",
                     params={"sort": "block_number", "order": "asc"},
@@ -164,12 +165,12 @@ async def test_get_address_info_success_without_metadata(mock_ctx):
 
         mock_bs_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}/transactions",
                     params={"sort": "block_number", "order": "asc"},
@@ -224,12 +225,12 @@ async def test_get_address_info_first_transaction_failure(mock_ctx):
 
         mock_bs_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}/transactions",
                     params={"sort": "block_number", "order": "asc"},
@@ -287,12 +288,12 @@ async def test_get_address_info_blockscout_failure(mock_ctx):
 
         mock_bs_request.assert_has_calls(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/addresses/{address}/transactions",
                     params={"sort": "block_number", "order": "asc"},

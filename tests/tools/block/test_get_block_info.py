@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LicenseRef-Blockscout
-from unittest.mock import AsyncMock, MagicMock, call, patch
+from unittest import mock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
@@ -67,12 +68,12 @@ async def test_get_block_info_with_txs_success(mock_ctx):
 
         mock_request.assert_has_awaits(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/blocks/{number_or_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(chain_id=chain_id, api_path=f"/api/v2/blocks/{number_or_hash}/transactions"),
+                mock.call(chain_id=chain_id, api_path=f"/api/v2/blocks/{number_or_hash}/transactions"),
             ],
             any_order=True,
         )
@@ -112,12 +113,12 @@ async def test_get_block_info_with_txs_partial_failure(mock_ctx):
 
         mock_request.assert_has_awaits(
             [
-                call(
+                mock.call(
                     chain_id=chain_id,
                     api_path=f"/api/v2/blocks/{number_or_hash}",
                     timeout=config.bs_light_timeout,
                 ),
-                call(chain_id=chain_id, api_path=f"/api/v2/blocks/{number_or_hash}/transactions"),
+                mock.call(chain_id=chain_id, api_path=f"/api/v2/blocks/{number_or_hash}/transactions"),
             ],
             any_order=True,
         )
