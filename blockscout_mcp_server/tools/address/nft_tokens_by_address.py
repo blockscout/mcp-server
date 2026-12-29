@@ -22,6 +22,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 def extract_nft_cursor_params(item: dict) -> dict:
@@ -60,7 +61,7 @@ async def nft_tokens_by_address(
     **SUPPORTS PAGINATION**: If response includes 'pagination' field, use the provided next_call to get additional pages.
     """  # noqa: E501
 
-    api_path = f"/api/v2/addresses/{address}/nft/collections"
+    api_path = f"/api/v2/addresses/{quote_path_segment(address)}/nft/collections"
     params = {"type": "ERC-721,ERC-404,ERC-1155"}
 
     apply_cursor_to_params(cursor, params)

@@ -24,6 +24,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 def _process_metadata_tags(metadata_data: dict | None) -> tuple[dict | None, bool]:
@@ -83,8 +84,8 @@ async def get_address_info(
         ctx, progress=0.0, total=2.0, message=f"Starting to fetch address info for {address} on chain {chain_id}..."
     )
 
-    blockscout_api_path = f"/api/v2/addresses/{address}"
-    first_tx_api_path = f"/api/v2/addresses/{address}/transactions"
+    blockscout_api_path = f"/api/v2/addresses/{quote_path_segment(address)}"
+    first_tx_api_path = f"/api/v2/addresses/{quote_path_segment(address)}/transactions"
     first_tx_params = {"sort": "block_number", "order": "asc"}
     metadata_api_path = "/services/metadata/api/v1/metadata"
     metadata_params = {"addresses": address, "chainId": chain_id}

@@ -21,6 +21,7 @@ from blockscout_mcp_server.tools.common import (
     report_and_log_progress,
 )
 from blockscout_mcp_server.tools.decorators import log_tool_invocation
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 
 @log_tool_invocation
@@ -43,7 +44,7 @@ async def get_tokens_by_address(
     Essential for portfolio analysis, wallet auditing, and DeFi position tracking.
     **SUPPORTS PAGINATION**: If response includes 'pagination' field, use the provided next_call to get additional pages.
     """  # noqa: E501
-    api_path = f"/api/v2/addresses/{address}/tokens"
+    api_path = f"/api/v2/addresses/{quote_path_segment(address)}/tokens"
     params = {"type": "ERC-20"}
 
     # Add pagination parameters if provided via cursor

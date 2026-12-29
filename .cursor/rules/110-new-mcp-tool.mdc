@@ -32,6 +32,7 @@ If your new tool needs to access an API endpoint that is different from the exis
 
    ```python
    from blockscout_mcp_server.tools.common import _create_httpx_client
+   from blockscout_mcp_server.tools.path_safety import build_api_url
 
    async def make_new_api_request(api_path: str, params: dict | None = None) -> dict:
        """
@@ -54,7 +55,7 @@ If your new tool needs to access an API endpoint that is different from the exis
            if config.new_api_key:
                params["apikey"] = config.new_api_key  # Adjust based on API requirements
 
-           url = f"{config.new_api_url}{api_path}"
+           url = build_api_url(config.new_api_url, api_path)
            response = await client.get(url, params=params)
            response.raise_for_status()
            return response.json()
@@ -171,6 +172,7 @@ from blockscout_mcp_server.tools.common import (
     log_tool_invocation,
 )
 from blockscout_mcp_server.models import ToolResponse, YourDataModel
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 @log_tool_invocation
 async def tool_name(
@@ -190,8 +192,8 @@ async def tool_name(
         ctx: The MCP context, used for progress reporting.
         optional_arg: Description of optional argument.
     """
-    # Construct API path, often with argument interpolation
-    api_path = f"/api/v2/some_endpoint/{required_arg}"
+    # Construct API path; quote every argument placed into it
+    api_path = f"/api/v2/some_endpoint/{quote_path_segment(required_arg)}"
 
     # Build query parameters for arguments with position: query
     query_params = {}
@@ -225,6 +227,7 @@ from blockscout_mcp_server.tools.common import (
     log_tool_invocation,
 )
 from blockscout_mcp_server.models import ToolResponse, YourDataModel
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 @log_tool_invocation
 async def tool_name(
@@ -241,8 +244,8 @@ async def tool_name(
         ctx: The MCP context, used for progress reporting.
         optional_arg: Description of optional argument.
     """
-    # Construct API path, often with argument interpolation
-    api_path = f"/api/v1/some_endpoint/{required_arg}"
+    # Construct API path; quote every argument placed into it
+    api_path = f"/api/v1/some_endpoint/{quote_path_segment(required_arg)}"
     
     # Build query parameters for arguments with position: query
     query_params = {}
@@ -446,6 +449,7 @@ from blockscout_mcp_server.tools.common import (
 )
 from blockscout_mcp_server.models import ToolResponse
 from blockscout_mcp_server.config import config
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
 
 def extract_cursor_params(item: dict) -> dict:
     """Extract cursor parameters from an item for pagination continuation.
@@ -470,7 +474,7 @@ async def paginated_tool_name(
     A tool that demonstrates the correct way to handle pagination.
     **SUPPORTS PAGINATION**: If response includes 'pagination' field, use the provided next_call to get additional pages.
     """
-    api_path = f"/api/v2/some_paginated_endpoint/{address}"
+    api_path = f"/api/v2/some_paginated_endpoint/{quote_path_segment(address)}"
     query_params = {}
 
     # 1. Handle incoming cursor using the helper function
@@ -697,9 +701,11 @@ This centralized helper ensures that every progress update is visible, regardles
 ```python
 import asyncio
 
+from blockscout_mcp_server.tools.path_safety import quote_path_segment
+
 # Execute multiple API calls concurrently
 result1, result2 = await asyncio.gather(
-    make_blockscout_request(chain_id=chain_id, api_path="/api/v2/addresses/{address}"),
+    make_blockscout_request(chain_id=chain_id, api_path=f"/api/v2/addresses/{quote_path_segment(address)}"),
     make_metadata_request(api_path="/api/v1/metadata", params={"addresses": address}),
     return_exceptions=True  # Critical: prevents one failure from breaking the entire operation
 )
