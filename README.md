@@ -134,6 +134,10 @@ Add the server to your Cursor MCP configuration — either the project-level `.c
 }
 ```
 
+### Agent Foundation (a13n) Setup
+
+Use the [Blockscout setup for Agent Foundation (a13n)](https://a13n.dev/integrations/#blockscout) to configure the hosted endpoint. The example connects without a PRO API key, using the hosted server's shared gateway with stricter rate limits and limited chain and tool access.
+
 ### Local Development Setup (For Developers)
 
 If you want to run the server locally for development purposes:
